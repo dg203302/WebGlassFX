@@ -1,0 +1,95 @@
+{
+  "name": "webglassfx",
+  "version": "0.5.0",
+  "description": "Liquid glass for the web: frosted and liquid glass with real refraction, springy animations, glass menus, expandable cards and an iOS 7-style bubble background. Zero dependencies.",
+  "keywords": [
+    "backdrop-filter",
+    "css",
+    "effects",
+    "glass",
+    "glassmorphism",
+    "liquid-glass",
+    "react",
+    "select",
+    "ui",
+    "web-components"
+  ],
+  "homepage": "https://dg203302.github.io/WebGlassFX/",
+  "bugs": {
+    "url": "https://github.com/dg203302/WebGlassFX/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dg203302/WebGlassFX.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./dist/webglassfx.global.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/webglassfx.global.js",
+  "jsdelivr": "./dist/webglassfx.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "import": "./dist/element.js",
+      "require": "./dist/element.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./css": "./dist/webglassfx.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite demo",
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "build:demo": "vite build demo",
+    "preview:demo": "vite preview demo"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

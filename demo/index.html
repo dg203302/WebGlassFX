@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebGlassFX — Liquid glass for the web</title>
+  <meta name="description" content="Frosted and liquid glass effects for the web: real refraction, springy motion, glass menus and expandable panels. Zero dependencies." />
+  <link rel="icon" href="data:," />
+  <!-- Apple's SF Pro is used where installed (macOS/iOS); Inter is the closest open font elsewhere. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./demo.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+    <div class="stripes"></div>
+  </div>
+
+  <!-- Home button where the header used to be -->
+  <a href="#top" class="home-btn" id="home-btn" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-4.8v-6.2H9.3V21H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a>
+
+  <!-- Bottom tab bar with the sections -->
+  <nav class="tabbar" id="tabbar" aria-label="Sections">
+    <span class="tabbar-pill" id="tabbar-pill" aria-hidden="true"></span>
+    <a href="#effects" data-section="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6-5.6-1.9 5.6-1.9zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg><span>Effects</span></a>
+    <a href="#bubbles" data-section="bubbles"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="2" fill="currentColor"/></svg><span>Bubbles</span></a>
+    <a href="#playground" data-section="playground"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Playground</span></a>
+    <a href="#export" data-section="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export</span></a>
+  </nav>
+
+  <!-- ============ Intro ============ -->
+  <header class="hero" id="top">
+    <div class="hero-card" id="hero-card">
+      <span class="badge">v0.5 · open source · MIT</span>
+      <h1 class="title">WebGlassFX</h1>
+      <p class="slogan">Liquid glass for the web.<br /><span>Real refraction. Springy motion. Zero dependencies.</span></p>
+      <div class="hero-actions">
+        <a class="cta" id="cta-start" href="#effects">Explore the effects</a>
+        <a class="cta ghost" id="cta-export" href="#export">Get the code</a>
+      </div>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">Scroll <span>↓</span></p>
+  </header>
+
+  <main id="effects">
+
+    <!-- 01 · Presets -->
+    <section class="story">
+      <article class="story-card reveal" data-from="left">
+        <div class="story-text">
+          <span class="eyebrow">01 · Presets</span>
+          <h2>Frosted glass in one class.</h2>
+          <p>Four ready-made looks, all tunable with CSS custom properties. They work without JavaScript, in every modern browser.</p>
+          <code class="inline">class="wgfx wgfx--frosted"</code>
+        </div>
+        <div class="story-demo presets">
+          <div class="mini wgfx wgfx--light">light</div>
+          <div class="mini wgfx wgfx--dark">dark</div>
+          <div class="mini wgfx wgfx--frosted">frosted</div>
+          <div class="mini wgfx wgfx--clear">clear</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 · Liquid -->
+    <section class="story">
+      <article class="story-card reveal" data-from="right">
+        <div class="story-text">
+          <span class="eyebrow">02 · Liquid glass</span>
+          <h2>Real refraction, not just blur.</h2>
+          <p>The rim bends whatever is behind it, with chromatic aberration. Drag the lens across the text. Where refraction isn't supported, it gracefully stays frosted.</p>
+          <code class="inline">glass(el, { preset: 'liquid' })</code>
+        </div>
+        <div class="story-demo stage" id="stage">
+          <div class="stage-art" aria-hidden="true"><span>LIQUID</span><span>GLASS</span></div>
+          <div id="lens" role="img" aria-label="Draggable glass lens">Drag me</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 03 · Motion -->
+    <section class="story">
+      <article class="story-card reveal" data-from="left">
+        <div class="story-text">
+          <span class="eyebrow">03 · Motion</span>
+          <h2>It follows your pointer.</h2>
+          <p>Light that tracks the cursor, 3D tilt and a jelly squish when pressed. All driven by physical springs and a single animation loop.</p>
+          <code class="inline">animate: { highlight: true, tilt: 8, press: true }</code>
+        </div>
+        <div class="story-demo tiles">
+          <div class="tile" id="tilt-card"><strong>highlight + tilt</strong><small>hover over me</small></div>
+          <button type="button" class="tile" id="jelly-btn"><strong>press</strong><small>click me</small></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 · Lens & ripple -->
+    <section class="story">
+      <article class="story-card reveal" data-from="right">
+        <div class="story-text">
+          <span class="eyebrow">04 · Lens &amp; ripple</span>
+          <h2>The glass bends where you touch it.</h2>
+          <p>A magnifying lens follows the pointer and every click sends out a refraction wave. Only filter attributes change per frame: no displacement map is regenerated while animating.</p>
+          <code class="inline">glass(el, { preset: 'liquid', animate: true })</code>
+        </div>
+        <div class="story-demo lens-demo">
+          <div class="lens-art" aria-hidden="true">Touch the glass · Touch the glass · Touch the glass</div>
+          <button type="button" id="liquid-btn"><strong>Touch me</strong></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05 · Enter, exit, morph -->
+    <section class="story">
+      <article class="story-card reveal" data-from="left">
+        <div class="story-text">
+          <span class="eyebrow">05 · Transitions</span>
+          <h2>Appear, disappear, change shape.</h2>
+          <p><code>enter()</code> and <code>exit()</code> return promises; <code>morph()</code> springs a panel from one size to another.</p>
+        </div>
+        <div class="story-demo morph-demo">
+          <div id="morph" class="pill"><strong>Morph: click to expand</strong>
+            <p class="morph-more">The refraction map stretches while it moves and is rebuilt once it settles.</p>
+          </div>
+          <div class="toast-row">
+            <button type="button" id="toast-toggle" class="small-btn">Show toast</button>
+            <div id="toast" hidden>Hello from <code>enter()</code></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06 · Select -->
+    <section class="story">
+      <article class="story-card reveal" data-from="right">
+        <div class="story-text">
+          <span class="eyebrow">06 · Menus</span>
+          <h2>Glass menus, keyboard-ready and accessible.</h2>
+          <p><code>glassSelect()</code> upgrades an existing <code>&lt;select&gt;</code>: an animated panel, a pill that slides to the active option, and arrow keys, Home/End and type-ahead. The real select stays in the form.</p>
+          <code class="inline">&lt;wgfx-select preset="liquid"&gt;&lt;select&gt;…</code>
+        </div>
+        <div class="story-demo select-demo">
+          <label class="field">Flavor
+            <select id="flavor">
+              <option>Vanilla</option>
+              <option selected>Strawberry</option>
+              <option>Chocolate</option>
+              <option disabled>Pistachio (sold out)</option>
+              <optgroup label="Specials">
+                <option>Salted caramel</option>
+                <option>Lemon</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="field">Size
+            <select id="size"><option>Small</option><option>Medium</option><option>Large</option></select>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <!-- 07 · Everywhere -->
+    <section class="story">
+      <article class="story-card reveal" data-from="left">
+        <div class="story-text">
+          <span class="eyebrow">07 · Any stack</span>
+          <h2>HTML, JavaScript or React.</h2>
+          <p>A Web Component that works in any framework, a React wrapper that renders on the server, and a single file for the CDN.</p>
+        </div>
+        <div class="story-demo stack">
+          <wgfx-glass preset="clear" radius="16" animate="highlight tilt" class="stack-item"><code>&lt;wgfx-glass preset="liquid" animate&gt;</code></wgfx-glass>
+          <wgfx-glass preset="clear" radius="16" animate="highlight tilt" class="stack-item"><code>&lt;Glass preset="liquid" animate /&gt;</code></wgfx-glass>
+          <wgfx-glass preset="clear" radius="16" animate="highlight tilt" class="stack-item"><code>glass('#card', { preset: 'liquid' })</code></wgfx-glass>
+        </div>
+      </article>
+    </section>
+
+    <!-- 08 · Expand -->
+    <section class="story">
+      <article class="story-card reveal" data-from="right">
+        <div class="story-text">
+          <span class="eyebrow">08 · Expandable cards</span>
+          <h2>Tap a card and it opens up.</h2>
+          <p>The card grows into a panel, tilting from the exact point you touched. Put anything inside: lists, menus, sliders, buttons. Escape, clicking outside or “Done” sends it back home.</p>
+          <code class="inline">glassExpand(card, { content: '#details' })</code>
+        </div>
+        <div class="story-demo cc">
+          <!-- Declarative: the Web Component -->
+          <wgfx-expand class="cc-tile wide" preset="frosted" radius="26" animate="highlight press" panel-preset="liquid">
+            <span class="cc-icon" aria-hidden="true">📶</span>
+            <span><strong>Wi-Fi</strong><small>Home · connected</small></span>
+            <div slot="content" class="sheet">
+              <h3>Wi-Fi</h3>
+              <p class="sheet-sub">Pick a network. Everything here lives inside the panel.</p>
+              <ul class="net-list" role="list">
+                <li><span>Home</span><small>✓ connected</small></li>
+                <li><span>Office-5G</span><small>🔒</small></li>
+                <li><span>Glass Café</span><small>open</small></li>
+              </ul>
+              <label class="field">Security
+                <select id="wifi-security"><option>WPA3 Personal</option><option selected>WPA2/WPA3</option><option>WPA2 Personal</option><option>None</option></select>
+              </label>
+              <div class="sheet-actions">
+                <button type="button" class="sheet-btn ghost" data-wgfx-close>Cancel</button>
+                <button type="button" class="sheet-btn" data-wgfx-close>Join</button>
+              </div>
+            </div>
+          </wgfx-expand>
+
+          <!-- Imperative: glassExpand() -->
+          <div class="cc-tile" id="music-card"><span class="cc-icon" aria-hidden="true">🎵</span><span><strong>Music</strong><small>Now playing</small></span></div>
+          <div class="cc-tile" id="alert-card"><span class="cc-icon" aria-hidden="true">⚠️</span><span><strong>Alert</strong><small>Tap to view</small></span></div>
+
+          <div id="music-sheet" class="sheet" hidden>
+            <h3>Glass Tides</h3>
+            <p class="sheet-sub">The Refractions · Liquid Sessions</p>
+            <div class="player">
+              <button type="button" class="round" aria-label="Previous">⏮</button>
+              <button type="button" class="round big" id="play" aria-label="Pause">⏸</button>
+              <button type="button" class="round" aria-label="Next">⏭</button>
+            </div>
+            <label class="field">Volume <input type="range" min="0" max="100" value="70" /></label>
+            <div class="sheet-actions"><button type="button" class="sheet-btn" data-wgfx-close>Done</button></div>
+          </div>
+
+          <div id="alert-sheet" class="sheet alert" hidden>
+            <h3>Delete this glass?</h3>
+            <p class="sheet-sub">This can't be undone. It's only a demo — nothing is actually deleted.</p>
+            <div class="sheet-actions stacked">
+              <button type="button" class="sheet-btn danger" data-wgfx-close>Delete</button>
+              <button type="button" class="sheet-btn ghost" data-wgfx-close>Cancel</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 09 · Bubbles -->
+    <section class="story" id="bubbles">
+      <article class="story-card wide reveal" data-from="bottom">
+        <div class="section-head">
+          <span class="eyebrow">09 · Bubbles</span>
+          <h2>A living bokeh background.</h2>
+          <p>Soft bubbles drifting at different depths, shifting with your pointer or phone tilt — the iOS 7 wallpaper, made for the web. Glass on top looks its best.</p>
+        </div>
+
+        <div class="bubbles-layout">
+          <div class="phone-stage" id="bubble-stage">
+            <div class="status-bar"><span id="clock">9:41</span><span>●●●● WebGlass ◔</span></div>
+            <div class="widget" id="bubble-widget">
+              <small>Buenos Aires</small>
+              <strong>23°</strong>
+              <span>Partly cloudy · H:26° L:17°</span>
+            </div>
+            <div class="app-grid">
+              <span class="app"><i>💬</i><b>Messages</b></span>
+              <span class="app"><i>📷</i><b>Camera</b></span>
+              <span class="app"><i>🗺️</i><b>Maps</b></span>
+              <span class="app"><i>🎵</i><b>Music</b></span>
+              <span class="app"><i>☀️</i><b>Weather</b></span>
+              <span class="app"><i>⚙️</i><b>Settings</b></span>
+              <span class="app"><i>🗓️</i><b>Calendar</b></span>
+              <span class="app"><i>📝</i><b>Notes</b></span>
+            </div>
+            <div class="dock" id="bubble-dock"><i>📞</i><i>🧭</i><i>✉️</i><i>🎧</i></div>
+          </div>
+
+          <form class="bubble-editor" id="bubble-editor">
+            <h3>Edit</h3>
+            <label class="field">Palette
+              <select name="palette">
+                <option value="ios7" selected>iOS 7</option>
+                <option value="sunset">Sunset</option>
+                <option value="ocean">Ocean</option>
+                <option value="aurora">Aurora</option>
+                <option value="light">Light</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <div class="swatches">
+              <span class="swatch-label">Bubbles</span>
+              <div class="swatch-row" id="bubble-colors"></div>
+              <span class="swatch-label">Background</span>
+              <div class="swatch-row" id="bubble-bg"></div>
+            </div>
+            <label><span class="row">Count <output name="countOut"></output></span><input type="range" name="count" min="6" max="60" value="26" /></label>
+            <label><span class="row">Size <output name="sizeOut"></output></span><input type="range" name="size" min="40" max="200" value="100" /></label>
+            <label><span class="row">Speed <output name="speedOut"></output></span><input type="range" name="speed" min="0" max="300" value="100" /></label>
+            <label><span class="row">Parallax <output name="parallaxOut"></output></span><input type="range" name="parallax" min="0" max="200" value="100" /></label>
+            <button type="button" class="small-btn" id="shuffle">Shuffle layout</button>
+          </form>
+        </div>
+
+        <div class="export bubble-export">
+          <div class="tabs" role="tablist" aria-label="Background code format">
+            <button type="button" role="tab" data-btab="js" aria-selected="true">JavaScript</button>
+            <button type="button" role="tab" data-btab="element" aria-selected="false">Web Component</button>
+            <button type="button" role="tab" data-btab="react" aria-selected="false">React</button>
+            <button type="button" role="tab" data-btab="cdn" aria-selected="false">CDN</button>
+          </div>
+          <div class="code-wrap" id="bubble-code-panel" role="tabpanel">
+            <button type="button" class="copy" id="bubble-copy">Copy</button>
+            <pre><code id="bubble-code"></code></pre>
+          </div>
+          <div class="png-row">
+            <label class="field">Wallpaper size
+              <select id="png-size">
+                <option value="2560x1440">Desktop · 2560 × 1440</option>
+                <option value="1920x1080">Full HD · 1920 × 1080</option>
+                <option value="1179x2556">Phone · 1179 × 2556</option>
+                <option value="2048x2732">Tablet · 2048 × 2732</option>
+                <option value="stage">Same as preview</option>
+              </select>
+            </label>
+            <button type="button" class="sheet-btn" id="download-png">Download PNG</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Playground ============ -->
+    <section class="story" id="playground">
+      <article class="story-card wide reveal" data-from="bottom">
+        <div class="section-head">
+          <span class="eyebrow">Playground</span>
+          <h2>Make your own glass.</h2>
+        </div>
+        <div class="playground">
+          <div id="preview"><div><strong>Preview</strong><p>Hover and click me</p></div></div>
+          <form class="controls" id="controls">
+            <label class="field">Preset
+              <select name="preset">
+                <option value="light">light</option>
+                <option value="dark">dark</option>
+                <option value="frosted">frosted</option>
+                <option value="clear">clear</option>
+                <option value="liquid" selected>liquid</option>
+              </select>
+            </label>
+            <label><span class="row">Blur <output name="blurOut"></output></span><input type="range" name="blur" min="0" max="60" value="20" /></label>
+            <label><span class="row">Saturation <output name="saturateOut"></output></span><input type="range" name="saturate" min="50" max="300" value="160" /></label>
+            <label><span class="row">Radius <output name="radiusOut"></output></span><input type="range" name="radius" min="0" max="80" value="32" /></label>
+            <label><span class="row">Light angle <output name="lightAngleOut"></output></span><input type="range" name="lightAngle" min="0" max="360" value="135" /></label>
+            <label><span class="row">Grain <output name="noiseOut"></output></span><input type="range" name="noise" min="0" max="100" value="10" /></label>
+            <label class="check"><input type="checkbox" name="animate" checked /> Animate</label>
+            <fieldset id="liquid-controls">
+              <legend>Liquid</legend>
+              <label><span class="row">Refraction <output name="refractionOut"></output></span><input type="range" name="refraction" min="0" max="100" value="60" /></label>
+              <label><span class="row">Aberration <output name="aberrationOut"></output></span><input type="range" name="aberration" min="0" max="100" value="25" /></label>
+              <label><span class="row">Bezel <output name="bezelOut"></output></span><input type="range" name="bezel" min="4" max="80" value="36" /></label>
+            </fieldset>
+            <p class="note" id="support"></p>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Export ============ -->
+    <section class="story" id="export">
+      <article class="story-card wide reveal" data-from="bottom">
+        <div class="section-head">
+          <span class="eyebrow">Export</span>
+          <h2>Take it to your project.</h2>
+          <p>The code uses your playground settings. Pick how you'll use it.</p>
+        </div>
+        <div class="export">
+          <div class="tabs" role="tablist" aria-label="Format">
+            <button type="button" role="tab" data-tab="js" aria-selected="true">JavaScript</button>
+            <button type="button" role="tab" data-tab="element" aria-selected="false">Web Component</button>
+            <button type="button" role="tab" data-tab="react" aria-selected="false">React</button>
+            <button type="button" role="tab" data-tab="css" aria-selected="false">CSS only</button>
+            <button type="button" role="tab" data-tab="cdn" aria-selected="false">CDN</button>
+          </div>
+          <div class="code-wrap" id="code-panel" role="tabpanel">
+            <button type="button" class="copy" id="copy">Copy</button>
+            <pre><code id="code"></code></pre>
+          </div>
+          <p class="note" id="export-note"></p>
+          <div class="install"><code>npm install webglassfx</code></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">WebGlassFX · MIT · Made with glass and springs</footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

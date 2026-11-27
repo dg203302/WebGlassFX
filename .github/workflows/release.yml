@@ -1,0 +1,28 @@
+name: Publish to npm
+
+# Runs when you publish a GitHub Release (e.g. tag v0.5.0).
+# Needs a repository secret NPM_TOKEN: an npm "Automation" or granular access token
+# with publish rights for the webglassfx package.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance: links the published package to this repo and workflow run
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      # prepublishOnly runs typecheck, tests and the build.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
