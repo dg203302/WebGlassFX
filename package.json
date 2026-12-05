@@ -67,7 +67,8 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "build:demo": "vite build demo",
-    "preview:demo": "vite preview demo"
+    "preview:demo": "vite preview demo",
+    "build:site": "npm run build && npm run build:demo && node scripts/copy-lib.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

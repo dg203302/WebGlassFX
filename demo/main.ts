@@ -324,7 +324,7 @@ const BUBBLE_SNIPPETS: Record<BTab, () => string> = {
   },
   cdn() {
     const element = BUBBLE_SNIPPETS.element().split('\n\n').slice(1).join('\n\n');
-    return `<script src="https://cdn.jsdelivr.net/npm/webglassfx/dist/webglassfx.global.js"></script>\n\n${element}`;
+    return `<script src="https://dg203302.github.io/WebGlassFX/lib/webglassfx.global.js"></script>\n\n${element}`;
   },
 };
 
@@ -487,11 +487,11 @@ const SNIPPETS: Record<Tab, (o: GlassOptions) => string> = {
       const unit = k === 'saturate' ? '%' : k === 'lightAngle' ? 'deg' : k === 'noise' ? '' : 'px';
       return `  --wgfx-${kebab(k)}: ${v}${unit};`;
     });
-    return `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/webglassfx/dist/webglassfx.css" />\n\n<div class="wgfx wgfx--${e.preset} panel">Your content</div>\n\n<style>\n.panel {\n${vars.join('\n')}\n}\n</style>`;
+    return `<link rel="stylesheet" href="https://dg203302.github.io/WebGlassFX/lib/webglassfx.css" />\n\n<div class="wgfx wgfx--${e.preset} panel">Your content</div>\n\n<style>\n.panel {\n${vars.join('\n')}\n}\n</style>`;
   },
   cdn(o) {
     const element = SNIPPETS.element(o).split('\n\n').slice(1).join('\n\n');
-    return `<!-- One file: core + all the elements; exposes window.WebGlassFX -->\n<script src="https://cdn.jsdelivr.net/npm/webglassfx/dist/webglassfx.global.js"></script>\n\n${element}`;
+    return `<!-- One file: core + all the elements; exposes window.WebGlassFX -->\n<script src="https://dg203302.github.io/WebGlassFX/lib/webglassfx.global.js"></script>\n\n${element}`;
   },
 };
 

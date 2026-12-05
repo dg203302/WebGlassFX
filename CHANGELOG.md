@@ -8,7 +8,11 @@ below 1.0, minor versions may include breaking changes.
 First public release.
 
 - Public demo and playground, deployed to GitHub Pages.
-- Published to npm with provenance; CI runs typecheck, tests and both builds on Node 22 and 24.
+- Distributed from GitHub, no npm account needed: the package tarball is attached to each GitHub Release, and the
+  browser builds are served from GitHub Pages under `/lib`.
+- New single-file ES module build for browsers: `webglassfx.module.js`.
+- CI runs typecheck, tests and both builds on Node 22 and 24. Publishing to the npm registry is optional
+  (runs only when an `NPM_TOKEN` secret is configured).
 
 ## 0.4.0
 

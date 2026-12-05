@@ -2,7 +2,7 @@
 
 Glass effects for the web: frosted glass, liquid glass with real refraction, springy liquid animations,
 glass menus, expandable cards, an iOS 7–style bubble background, a Web Component and a React wrapper.
-Pure CSS classes, a small JS core (~12 KB minified + gzip for the all-in-one CDN file, CSS included), no dependencies, and graceful fallbacks everywhere.
+Pure CSS classes, a small JS core (~17 KB minified + gzip for the all-in-one browser file, CSS included), no dependencies, and graceful fallbacks everywhere.
 
 **[Live demo & playground →](https://dg203302.github.io/WebGlassFX/)**
 
@@ -10,17 +10,36 @@ Pure CSS classes, a small JS core (~12 KB minified + gzip for the all-in-one CDN
 
 ## Install
 
+WebGlassFX is distributed from GitHub; you don't need an npm account to use it.
+
+**With npm** (or pnpm / yarn), straight from the GitHub release:
+
 ```bash
-npm install webglassfx
+npm install https://github.com/dg203302/WebGlassFX/releases/download/v0.5.0/webglassfx-0.5.0.tgz
 ```
 
-Or from a CDN, no build step:
+Then import it as `webglassfx` as usual. Pick a newer version from the
+[releases page](https://github.com/dg203302/WebGlassFX/releases).
+
+**In the browser, no build step** — served from GitHub Pages:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/webglassfx/dist/webglassfx.css" />
-<script src="https://cdn.jsdelivr.net/npm/webglassfx/dist/webglassfx.global.js"></script>
+<link rel="stylesheet" href="https://dg203302.github.io/WebGlassFX/lib/webglassfx.css" />
+<script src="https://dg203302.github.io/WebGlassFX/lib/webglassfx.global.js"></script>
 <!-- exposes window.WebGlassFX and registers every custom element -->
 ```
+
+or as an ES module:
+
+```html
+<script type="module">
+  import { glass } from 'https://dg203302.github.io/WebGlassFX/lib/webglassfx.module.js';
+  glass('#card', { preset: 'liquid', animate: true });
+</script>
+```
+
+`/lib` always holds the latest version. To pin one, download the files attached to its
+[release](https://github.com/dg203302/WebGlassFX/releases) and host them yourself.
 
 | Import | What you get |
 |---|---|
@@ -342,10 +361,13 @@ npm run build      # dist/: ESM, CJS, IIFE (CDN), .d.ts, webglassfx.css
 
 1. Update `CHANGELOG.md` and bump the version: `npm version minor` (or `patch`).
 2. Push the commit and the tag: `git push --follow-tags`.
-3. Create a GitHub Release for the tag. The **Publish to npm** workflow publishes it with provenance
-   (needs the `NPM_TOKEN` repository secret).
+3. Create a GitHub Release for the tag (`gh release create v0.5.0 --generate-notes`). The **Release** workflow
+   checks the tag matches `package.json`, runs the tests, and attaches `webglassfx-<version>.tgz` plus the browser
+   builds to the release.
+4. Optional: to also publish to the npm registry, add an `NPM_TOKEN` repository secret (an npm account with 2FA is
+   required); the same workflow then runs `npm publish --provenance`. Without the secret that step is skipped.
 
-The demo redeploys to GitHub Pages on every push to `main`.
+The demo and the `/lib` browser builds redeploy to GitHub Pages on every push to `main`.
 
 ## License
 

@@ -31,9 +31,19 @@ export default defineConfig([
     esbuildPlugins: [rawPlugin],
   },
   {
+    // <script src> build: window.WebGlassFX, registers every custom element.
     entry: { webglassfx: 'src/cdn.ts' },
     format: ['iife'],
     globalName: 'WebGlassFX',
+    minify: true,
+    target: 'es2020',
+    esbuildPlugins: [rawPlugin],
+  },
+  {
+    // Same, as a single ES module for `import … from 'https://…/webglassfx.module.js'` (no bundler needed).
+    entry: { 'webglassfx.module': 'src/cdn.ts' },
+    format: ['esm'],
+    outExtension: () => ({ js: '.js' }),
     minify: true,
     target: 'es2020',
     esbuildPlugins: [rawPlugin],
